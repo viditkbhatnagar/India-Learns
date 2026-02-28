@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { useState } from 'react';
 import { ArrowRight, Clock, Target, TrendingUp, DollarSign, Users } from 'lucide-react';
+import { useIsMobile } from '@/app/hooks/useIsMobile';
 
 interface ComparisonItem {
   id: string;
@@ -135,6 +136,7 @@ const comparisons: ComparisonItem[] = [
 export function MathematicsOfAmbition() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const isMobile = useIsMobile(1024);
 
   return (
     <section
@@ -155,15 +157,15 @@ export function MathematicsOfAmbition() {
         }}
       />
 
-      <div className="relative max-w-[1800px] mx-auto px-8 lg:px-12">
-        
+      <div className="relative max-w-[1800px] mx-auto px-5 md:px-8 lg:px-12">
+
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
           viewport={{ once: true }}
-          className="mb-20 text-center"
+          className="mb-10 lg:mb-20 text-center"
         >
           <div 
             style={{
@@ -182,12 +184,12 @@ export function MathematicsOfAmbition() {
           <h2
             style={{
               fontFamily: 'Playfair Display, serif',
-              fontSize: 'clamp(2.5rem, 4vw, 4rem)',
+              fontSize: 'clamp(1.75rem, 4vw, 4rem)',
               lineHeight: '1.2',
               letterSpacing: '-0.03em',
               color: '#0E2A47',
               fontWeight: '700',
-              marginBottom: '32px',
+              marginBottom: '24px',
             }}
           >
             Why India Learns?
@@ -203,7 +205,7 @@ export function MathematicsOfAmbition() {
           <p
             style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: '1.25rem',
+              fontSize: 'clamp(0.9375rem, 2vw, 1.25rem)',
               lineHeight: '1.8',
               color: '#2C3A4B',
               fontWeight: '400',
@@ -215,24 +217,164 @@ export function MathematicsOfAmbition() {
           </p>
         </motion.div>
 
-        {/* All Cards in a Horizontal Layout */}
+        {/* Cards — Mobile: single card + dots, Desktop: horizontal accordion */}
+        {isMobile ? (
+          <div>
+            {/* Active Card — Full Width */}
+            {(() => {
+              const item = comparisons[activeIndex];
+              return (
+                <motion.article
+                  key={item.id}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5 }}
+                  className="relative rounded-[24px] overflow-hidden"
+                  style={{
+                    minHeight: '480px',
+                    background: '#FFFFFF',
+                    boxShadow: '0 24px 64px -12px rgba(14, 42, 71, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.04)',
+                  }}
+                >
+                  {/* Background Image */}
+                  <div className="absolute inset-0">
+                    <img
+                      src={item.image}
+                      alt={item.outcomeStatement}
+                      className="w-full h-full object-cover"
+                      style={{ filter: 'brightness(0.65) contrast(1.1)' }}
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{ background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.7) 100%)' }}
+                    />
+                  </div>
+
+                  {/* Content */}
+                  <div className="relative h-full flex flex-col p-6 sm:p-8">
+                    <div className="flex-1 flex flex-col justify-center">
+                      {/* Category Badge */}
+                      <div
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full mb-4 self-start"
+                        style={{
+                          background: 'rgba(255, 255, 255, 0.12)',
+                          backdropFilter: 'blur(20px)',
+                          border: '1px solid rgba(255, 255, 255, 0.18)',
+                        }}
+                      >
+                        <item.icon className="w-3.5 h-3.5" style={{ color: item.accentColor }} strokeWidth={2} />
+                        <span style={{
+                          fontFamily: 'var(--font-sans)', fontSize: '0.6875rem', fontWeight: '600',
+                          color: 'rgba(255, 255, 255, 0.95)', letterSpacing: '0.05em', textTransform: 'uppercase',
+                        }}>
+                          {item.category}
+                        </span>
+                      </div>
+
+                      {/* Main Headline */}
+                      <h3 style={{
+                        fontFamily: 'Playfair Display, serif',
+                        fontSize: 'clamp(1.5rem, 5vw, 2.5rem)',
+                        lineHeight: '1.2', letterSpacing: '-0.02em',
+                        color: '#FFFFFF', fontWeight: '700', marginBottom: '16px',
+                      }}>
+                        {item.outcomeStatement}
+                      </h3>
+
+                      {/* Description */}
+                      <p style={{
+                        fontFamily: 'var(--font-sans)', fontSize: '0.9375rem',
+                        lineHeight: '1.7', color: 'rgba(255, 255, 255, 0.90)',
+                        fontWeight: '400', marginBottom: '24px',
+                      }}>
+                        {item.outcomeSubtext}
+                      </p>
+
+                      {/* Comparison Boxes — stacked on mobile */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="p-4 rounded-xl" style={{
+                          background: 'rgba(255, 255, 255, 0.08)',
+                          backdropFilter: 'blur(20px)',
+                          border: '1px solid rgba(255, 255, 255, 0.12)',
+                        }}>
+                          <div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.625rem', fontWeight: '600', color: 'rgba(255, 255, 255, 0.6)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '4px' }}>
+                            {item.traditional.label}
+                          </div>
+                          <div style={{ fontFamily: 'var(--font-sans)', fontSize: '1.5rem', fontWeight: '700', color: 'rgba(255, 255, 255, 0.95)', marginBottom: '2px' }}>
+                            {item.traditional.value}
+                          </div>
+                          <div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.7)' }}>
+                            {item.traditional.detail}
+                          </div>
+                        </div>
+
+                        <div className="p-4 rounded-xl relative overflow-hidden" style={{
+                          background: `linear-gradient(135deg, ${item.accentColor}25 0%, ${item.accentColor}15 100%)`,
+                          backdropFilter: 'blur(20px)',
+                          border: `2px solid ${item.accentColor}`,
+                          boxShadow: `0 8px 24px ${item.accentColor}30`,
+                        }}>
+                          <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full" style={{
+                            background: item.accentColor, color: '#FFFFFF',
+                            fontSize: '0.5625rem', fontWeight: '600', letterSpacing: '0.05em', textTransform: 'uppercase',
+                          }}>
+                            {item.professional.badge}
+                          </div>
+                          <div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.625rem', fontWeight: '600', color: 'rgba(255, 255, 255, 0.7)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '4px' }}>
+                            {item.professional.label}
+                          </div>
+                          <div style={{ fontFamily: 'var(--font-sans)', fontSize: '1.5rem', fontWeight: '700', color: '#FFFFFF', marginBottom: '2px' }}>
+                            {item.professional.value}
+                          </div>
+                          <div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.85)' }}>
+                            {item.professional.detail}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })()}
+
+            {/* Dot Navigation */}
+            <div className="flex justify-center gap-2 mt-6">
+              {comparisons.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setActiveIndex(index)}
+                  className="rounded-full transition-all duration-300"
+                  style={{
+                    width: index === activeIndex ? '32px' : '10px',
+                    height: '10px',
+                    background: index === activeIndex
+                      ? comparisons[activeIndex].accentColor
+                      : 'rgba(14, 42, 71, 0.15)',
+                    border: 'none',
+                    cursor: 'pointer',
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
         <div className="flex gap-6 items-stretch min-h-[600px]">
-          
+
           {comparisons.map((item, index) => {
             const isActive = index === activeIndex;
             const isHovered = hoveredIndex === index;
-            
+
             return (
               <motion.article
                 key={item.id}
                 layout
                 initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ 
-                  opacity: 1, 
+                animate={{
+                  opacity: 1,
                   scale: 1,
                   flex: isActive ? '0 0 56%' : '0 0 calc(11% - 12px)',
                 }}
-                transition={{ 
+                transition={{
                   layout: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
                   opacity: { duration: 0.5 },
                   scale: { duration: 0.5 }
@@ -578,6 +720,7 @@ export function MathematicsOfAmbition() {
             );
           })}
         </div>
+        )}
 
         {/* Bottom CTA Card */}
         <motion.div
@@ -585,13 +728,13 @@ export function MathematicsOfAmbition() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
           viewport={{ once: true }}
-          className="mt-32 rounded-[32px] overflow-hidden"
+          className="mt-16 lg:mt-32 rounded-[24px] lg:rounded-[32px] overflow-hidden"
           style={{
             background: 'linear-gradient(135deg, #0E2A47 0%, #0038BC 100%)',
             boxShadow: '0 32px 80px -12px rgba(0, 56, 188, 0.4)',
           }}
         >
-          <div className="relative px-12 py-16 lg:py-20">
+          <div className="relative px-6 py-10 md:px-12 md:py-16 lg:py-20">
             {/* Decorative Elements */}
             <div className="absolute top-0 right-0 w-96 h-96 opacity-10">
               <div className="absolute top-12 right-12 w-64 h-64 rounded-full blur-3xl" style={{ background: '#EF8F00' }} />

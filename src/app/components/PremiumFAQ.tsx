@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import exampleImage from 'figma:asset/66e73f1479a503ac98ae1030c224725674eb5e6a.png';
+import { useIsMobile } from '@/app/hooks/useIsMobile';
 
 interface FAQCard {
   number: string;
@@ -46,6 +47,8 @@ const faqCards: FAQCard[] = [
 ];
 
 export function PremiumFAQ() {
+  const isMobile = useIsMobile();
+
   return (
     <section
       className="relative py-32 md:py-40 overflow-hidden"
@@ -73,7 +76,7 @@ export function PremiumFAQ() {
           whileInView={{ opacity: 0.04, x: 0, rotate: 12 }}
           transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
           viewport={{ once: true }}
-          className="absolute top-20 right-[-100px] w-[400px] h-[300px] rounded-2xl overflow-hidden"
+          className="absolute top-20 right-[-100px] w-[400px] h-[300px] rounded-2xl overflow-hidden hidden lg:block"
           style={{
             filter: 'grayscale(1) brightness(1.2)',
           }}
@@ -91,7 +94,7 @@ export function PremiumFAQ() {
           whileInView={{ opacity: 0.05, x: 0, rotate: -8 }}
           transition={{ duration: 2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           viewport={{ once: true }}
-          className="absolute top-1/3 left-[-80px] w-[350px] h-[280px] rounded-2xl overflow-hidden"
+          className="absolute top-1/3 left-[-80px] w-[350px] h-[280px] rounded-2xl overflow-hidden hidden lg:block"
           style={{
             filter: 'grayscale(1) brightness(1.3)',
           }}
@@ -109,7 +112,7 @@ export function PremiumFAQ() {
           whileInView={{ opacity: 0.04, y: 0, rotate: -10 }}
           transition={{ duration: 2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
           viewport={{ once: true }}
-          className="absolute bottom-32 right-10 w-[380px] h-[280px] rounded-2xl overflow-hidden"
+          className="absolute bottom-32 right-10 w-[380px] h-[280px] rounded-2xl overflow-hidden hidden lg:block"
           style={{
             filter: 'grayscale(1) brightness(1.1)',
           }}
@@ -132,7 +135,7 @@ export function PremiumFAQ() {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="absolute top-1/2 right-1/4 w-16 h-16 rounded-full opacity-[0.03]"
+          className="absolute top-1/2 right-1/4 w-16 h-16 rounded-full opacity-[0.03] hidden md:block"
           style={{
             background: 'radial-gradient(circle, #0038BC 0%, transparent 70%)',
           }}
@@ -149,14 +152,14 @@ export function PremiumFAQ() {
             ease: "easeInOut",
             delay: 2
           }}
-          className="absolute bottom-1/3 left-1/4 w-24 h-24 rounded-full opacity-[0.04]"
+          className="absolute bottom-1/3 left-1/4 w-24 h-24 rounded-full opacity-[0.04] hidden md:block"
           style={{
             background: 'radial-gradient(circle, #EF8F00 0%, transparent 70%)',
           }}
         />
       </div>
 
-      <div className="relative max-w-[1600px] mx-auto px-8 lg:px-12">
+      <div className="relative max-w-[1600px] mx-auto px-5 md:px-8 lg:px-12">
         
         {/* Header Section */}
         <motion.div
@@ -169,7 +172,7 @@ export function PremiumFAQ() {
           <h2
             style={{
               fontFamily: 'Playfair Display, serif',
-              fontSize: 'clamp(2.5rem, 4vw, 4rem)',
+              fontSize: 'clamp(1.75rem, 4vw, 4rem)',
               lineHeight: '1.2',
               letterSpacing: '-0.03em',
               color: '#0E2A47',
@@ -204,10 +207,10 @@ export function PremiumFAQ() {
             <motion.article
               key={card.number}
               initial={{ opacity: 0, y: 60, rotateZ: 0 }}
-              whileInView={{ 
-                opacity: 1, 
+              whileInView={{
+                opacity: 1,
                 y: 0,
-                rotateZ: card.rotation
+                rotateZ: isMobile ? 0 : card.rotation
               }}
               transition={{ 
                 duration: 1,
@@ -224,7 +227,7 @@ export function PremiumFAQ() {
               className="relative w-full lg:w-[340px] flex-shrink-0"
               style={{
                 transformStyle: 'preserve-3d',
-                marginTop: index % 2 === 0 ? '0px' : '40px',
+                marginTop: isMobile ? '0px' : (index % 2 === 0 ? '0px' : '40px'),
               }}
             >
               {/* Colored Pin at Top */}
@@ -259,7 +262,7 @@ export function PremiumFAQ() {
                 className="relative rounded-[20px] overflow-hidden"
                 style={{
                   background: card.cardBg,
-                  minHeight: '380px',
+                  minHeight: isMobile ? 'auto' : '380px',
                   border: '1px solid rgba(0, 0, 0, 0.06)',
                   boxShadow: `
                     0 20px 50px -12px rgba(0, 0, 0, 0.12),
@@ -283,7 +286,7 @@ export function PremiumFAQ() {
                 />
 
                 {/* Card Content */}
-                <div className="relative p-8 lg:p-10">
+                <div className="relative p-6 md:p-8 lg:p-10">
                   
                   {/* Large Number */}
                   <div

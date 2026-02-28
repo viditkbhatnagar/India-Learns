@@ -6,9 +6,9 @@ export function PremiumLogoSection() {
   const inView = useInView(sectionRef, { once: true, margin: '-50px' });
 
   return (
-    <section 
+    <section
       ref={sectionRef}
-      className="relative py-16 px-6 overflow-hidden"
+      className="relative py-16 px-5 md:px-6 overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, #FEFDFB 0%, #FFFFFF 100%)',
       }}
@@ -40,7 +40,7 @@ export function PremiumLogoSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="flex items-center justify-center gap-16 lg:gap-24"
+          className="flex items-center justify-center gap-8 md:gap-16 lg:gap-24"
         >
           {/* Logo 1 - Uni Fash */}
           <motion.div
@@ -60,7 +60,7 @@ export function PremiumLogoSection() {
             <div
               style={{
                 fontFamily: "'Playfair Display', serif",
-                fontSize: '2rem',
+                fontSize: 'clamp(1.25rem, 3vw, 2rem)',
                 fontWeight: '600',
                 color: '#0A0A0A',
                 letterSpacing: '-0.02em'
@@ -72,9 +72,9 @@ export function PremiumLogoSection() {
 
           {/* Divider */}
           <div
+            className="h-6 md:h-10"
             style={{
               width: '1px',
-              height: '40px',
               background: 'linear-gradient(180deg, transparent, rgba(0,0,0,0.1), transparent)'
             }}
           />
@@ -97,7 +97,7 @@ export function PremiumLogoSection() {
             <div
               style={{
                 fontFamily: 'Inter, sans-serif',
-                fontSize: '2rem',
+                fontSize: 'clamp(1.25rem, 3vw, 2rem)',
                 fontWeight: '700',
                 color: '#0A0A0A',
                 letterSpacing: '0.05em'
@@ -109,9 +109,9 @@ export function PremiumLogoSection() {
 
           {/* Divider */}
           <div
+            className="h-6 md:h-10"
             style={{
               width: '1px',
-              height: '40px',
               background: 'linear-gradient(180deg, transparent, rgba(0,0,0,0.1), transparent)'
             }}
           />
@@ -134,7 +134,7 @@ export function PremiumLogoSection() {
             <div
               style={{
                 fontFamily: 'Playfair Display, serif',
-                fontSize: '2rem',
+                fontSize: 'clamp(1.25rem, 3vw, 2rem)',
                 fontWeight: '500',
                 fontStyle: 'italic',
                 color: '#0A0A0A',

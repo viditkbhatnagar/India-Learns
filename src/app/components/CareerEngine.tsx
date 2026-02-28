@@ -134,13 +134,13 @@ export function CareerEngine() {
 
   return (
     <section 
-      className="relative py-36 overflow-hidden"
+      className="relative py-16 md:py-36 overflow-hidden"
       style={{
         background: 'linear-gradient(135deg, #FAFBFC 0%, #F5F7FA 100%)'
       }}
     >
       {/* Subtle Gradient Orbs - Premium Background */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] opacity-30 pointer-events-none">
+      <div className="absolute top-0 right-0 w-[350px] h-[350px] md:w-[800px] md:h-[800px] opacity-30 pointer-events-none">
         <div 
           className="absolute top-0 right-0 w-full h-full rounded-full blur-3xl"
           style={{
@@ -183,7 +183,7 @@ export function CareerEngine() {
                 <h2
                   style={{
                     fontFamily: 'Playfair Display, serif',
-                    fontSize: 'clamp(2.5rem, 4vw, 4rem)',
+                    fontSize: 'clamp(1.75rem, 4vw, 4rem)',
                     lineHeight: '1.2',
                     letterSpacing: '-0.03em',
                     color: '#0E2A47',
@@ -268,23 +268,27 @@ export function CareerEngine() {
                 const isExpanded = expandedCard === industry.id;
                 const isHovered = hoveredCard === industry.id;
                 
-                // Varied card widths for premium asymmetry
-                const cardWidth = industry.isDominant ? 380 : index % 2 === 0 ? 340 : 360;
-                
+                // Varied card widths for premium asymmetry — responsive with min()
+                const cardWidth = industry.isDominant
+                  ? 'min(88vw, 380px)'
+                  : index % 2 === 0
+                    ? 'min(85vw, 340px)'
+                    : 'min(85vw, 360px)';
+
                 return (
                   <motion.div
                     key={industry.id}
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ 
-                      duration: 1.1, 
-                      delay: index * 0.15, 
-                      ease: [0.16, 1, 0.3, 1] 
+                    transition={{
+                      duration: 1.1,
+                      delay: index * 0.15,
+                      ease: [0.16, 1, 0.3, 1]
                     }}
                     viewport={{ once: true }}
                     className="flex-shrink-0"
                     style={{
-                      width: `${cardWidth}px`
+                      width: cardWidth
                     }}
                   >
                     {/* Ambient Background Glow Per Card */}
@@ -310,7 +314,7 @@ export function CareerEngine() {
                           ? 'linear-gradient(165deg, #0052E0 0%, #0038BC 50%, #002A8F 100%)'
                           : 'linear-gradient(to bottom, #FFFFFF 0%, #FEFEFE 100%)',
                         borderRadius: '32px',
-                        padding: '48px',
+                        padding: 'clamp(24px, 4vw, 48px)',
                         boxShadow: industry.isDominant
                           ? isHovered
                             ? '0 32px 80px -12px rgba(0, 56, 188, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.15), inset 0 1px 0 0 rgba(255, 255, 255, 0.2)'
@@ -319,7 +323,7 @@ export function CareerEngine() {
                             ? '0 24px 72px -12px rgba(14, 42, 71, 0.15), 0 0 0 1px rgba(14, 42, 71, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.8)'
                             : '0 12px 48px -12px rgba(14, 42, 71, 0.08), 0 0 0 1px rgba(14, 42, 71, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.6)',
                         transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
-                        minHeight: isExpanded ? 'auto' : '600px',
+                        minHeight: isExpanded ? 'auto' : 'clamp(400px, 60vw, 600px)',
                         display: 'flex',
                         flexDirection: 'column',
                         border: 'none',

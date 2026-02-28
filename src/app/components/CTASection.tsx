@@ -18,7 +18,7 @@ export function CTASection() {
 
   return (
     <section 
-      className="relative py-40 px-6 md:px-12 lg:px-24 overflow-hidden"
+      className="relative py-20 md:py-40 px-6 md:px-12 lg:px-24 overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, #FAFAFA 0%, #F0F7FF 100%)'
       }}
@@ -62,7 +62,7 @@ export function CTASection() {
           <p
             style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: '1.5rem',
+              fontSize: 'clamp(1rem, 2.5vw, 1.5rem)',
               lineHeight: '1.6',
               color: '#2C3A4B',
               fontWeight: '400',
@@ -84,11 +84,11 @@ export function CTASection() {
           className="space-y-12 mb-16"
         >
           {/* Line 1: Name */}
-          <div className="flex items-baseline gap-4 flex-wrap">
+          <div className="flex items-baseline gap-2 md:gap-4 flex-wrap">
             <span
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '1.75rem',
+                fontSize: 'clamp(1.125rem, 3vw, 1.75rem)',
                 lineHeight: '1.4',
                 color: '#2C3A4B',
                 fontWeight: '400',
@@ -101,10 +101,10 @@ export function CTASection() {
               placeholder="your name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="flex-1 min-w-[250px] bg-transparent outline-none transition-all duration-300"
+              className="flex-1 min-w-0 w-full md:min-w-[250px] bg-transparent outline-none transition-all duration-300"
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '1.75rem',
+                fontSize: 'clamp(1rem, 2.5vw, 1.5rem)',
                 lineHeight: '1.4',
                 color: '#0E2A47',
                 fontWeight: '500',
@@ -121,11 +121,11 @@ export function CTASection() {
           </div>
 
           {/* Line 2: Career Interest */}
-          <div className="flex items-baseline gap-4 flex-wrap">
+          <div className="flex items-baseline gap-2 md:gap-4 flex-wrap">
             <span
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '1.75rem',
+                fontSize: 'clamp(1.125rem, 3vw, 1.75rem)',
                 lineHeight: '1.4',
                 color: '#2C3A4B',
                 fontWeight: '400',
@@ -138,10 +138,10 @@ export function CTASection() {
               placeholder="Fashion / Logistics / Aviation / Hospitality"
               value={formData.career}
               onChange={(e) => setFormData({ ...formData, career: e.target.value })}
-              className="flex-1 min-w-[300px] bg-transparent outline-none transition-all duration-300"
+              className="flex-1 min-w-0 w-full md:min-w-[300px] bg-transparent outline-none transition-all duration-300"
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '1.75rem',
+                fontSize: 'clamp(1rem, 2.5vw, 1.5rem)',
                 lineHeight: '1.4',
                 color: '#0E2A47',
                 fontWeight: '500',
@@ -158,11 +158,11 @@ export function CTASection() {
           </div>
 
           {/* Line 3: Email */}
-          <div className="flex items-baseline gap-4 flex-wrap">
+          <div className="flex items-baseline gap-2 md:gap-4 flex-wrap">
             <span
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '1.75rem',
+                fontSize: 'clamp(1.125rem, 3vw, 1.75rem)',
                 lineHeight: '1.4',
                 color: '#2C3A4B',
                 fontWeight: '400',
@@ -175,10 +175,10 @@ export function CTASection() {
               placeholder="your.email@example.com"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="flex-1 min-w-[280px] bg-transparent outline-none transition-all duration-300"
+              className="flex-1 min-w-0 w-full md:min-w-[280px] bg-transparent outline-none transition-all duration-300"
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '1.75rem',
+                fontSize: 'clamp(1rem, 2.5vw, 1.5rem)',
                 lineHeight: '1.4',
                 color: '#0E2A47',
                 fontWeight: '500',
@@ -195,11 +195,11 @@ export function CTASection() {
           </div>
 
           {/* Line 4: Phone */}
-          <div className="flex items-baseline gap-4 flex-wrap">
+          <div className="flex items-baseline gap-2 md:gap-4 flex-wrap">
             <span
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '1.75rem',
+                fontSize: 'clamp(1.125rem, 3vw, 1.75rem)',
                 lineHeight: '1.4',
                 color: '#2C3A4B',
                 fontWeight: '400',
@@ -212,10 +212,10 @@ export function CTASection() {
               placeholder="+91 98765 43210"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="flex-1 min-w-[220px] bg-transparent outline-none transition-all duration-300"
+              className="flex-1 min-w-0 w-full md:min-w-[220px] bg-transparent outline-none transition-all duration-300"
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '1.75rem',
+                fontSize: 'clamp(1rem, 2.5vw, 1.5rem)',
                 lineHeight: '1.4',
                 color: '#0E2A47',
                 fontWeight: '500',
@@ -232,11 +232,11 @@ export function CTASection() {
           </div>
 
           {/* Line 5: Goal */}
-          <div className="flex items-baseline gap-4 flex-wrap">
+          <div className="flex items-baseline gap-2 md:gap-4 flex-wrap">
             <span
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '1.75rem',
+                fontSize: 'clamp(1.125rem, 3vw, 1.75rem)',
                 lineHeight: '1.4',
                 color: '#2C3A4B',
                 fontWeight: '400',
@@ -249,10 +249,10 @@ export function CTASection() {
               placeholder="get hired in 12 months"
               value={formData.goal}
               onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
-              className="flex-1 min-w-[280px] bg-transparent outline-none transition-all duration-300"
+              className="flex-1 min-w-0 w-full md:min-w-[280px] bg-transparent outline-none transition-all duration-300"
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '1.75rem',
+                fontSize: 'clamp(1rem, 2.5vw, 1.5rem)',
                 lineHeight: '1.4',
                 color: '#0E2A47',
                 fontWeight: '500',
@@ -281,12 +281,12 @@ export function CTASection() {
             type="submit"
             whileHover={{ scale: 1.05, y: -4 }}
             whileTap={{ scale: 0.98 }}
-            className="group inline-flex items-center gap-4 px-12 py-6 rounded-2xl transition-all duration-300"
+            className="group inline-flex items-center gap-4 px-8 py-4 md:px-12 md:py-6 rounded-2xl transition-all duration-300"
             style={{
               background: '#0038BC',
               color: '#FFFFFF',
               fontFamily: 'var(--font-sans)',
-              fontSize: '1.25rem',
+              fontSize: 'clamp(1rem, 2vw, 1.25rem)',
               fontWeight: '700',
               border: 'none',
               cursor: 'pointer',

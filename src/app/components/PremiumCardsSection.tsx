@@ -66,7 +66,7 @@ export function PremiumCardsSection() {
           <h2 
             style={{
               fontFamily: 'Playfair Display, serif',
-              fontSize: 'clamp(2.5rem, 4vw, 4rem)',
+              fontSize: 'clamp(1.75rem, 4vw, 4rem)',
               lineHeight: '1.2',
               letterSpacing: '-0.03em',
               color: '#0E2A47',
@@ -97,7 +97,7 @@ export function PremiumCardsSection() {
                 className="group relative"
               >
                 {/* Card Container - Apple Premium Style */}
-                <div className="relative h-[750px] rounded-[2.5rem] overflow-hidden bg-white transition-all duration-700 hover:scale-[1.02]"
+                <div className="relative h-auto min-h-[480px] lg:h-[750px] rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-white transition-all duration-700 hover:scale-[1.02]"
                   style={{
                     boxShadow: isHovered 
                       ? '0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05)'
@@ -195,7 +195,7 @@ export function PremiumCardsSection() {
                   </div>
 
                   {/* Content - Apple Minimalist Layout */}
-                  <div className="relative h-full flex flex-col p-10">
+                  <div className="relative h-full flex flex-col p-6 md:p-10">
                     
                     {/* Top Section - Clean Number Badge */}
                     <div className="mb-auto">
@@ -236,8 +236,8 @@ export function PremiumCardsSection() {
 
                       {/* Title Section - Bold Typography */}
                       <div className="space-y-4">
-                        <h3 
-                          className="text-5xl leading-[1.05] tracking-tight font-semibold"
+                        <h3
+                          className="text-3xl md:text-5xl leading-[1.05] tracking-tight font-semibold"
                           style={{
                             color: '#ffffff',
                             textShadow: '0 2px 20px rgba(0, 0, 0, 0.3), 0 0 40px rgba(255, 255, 255, 0.1)',
@@ -295,7 +295,7 @@ export function PremiumCardsSection() {
                           border: '1px solid rgba(255, 255, 255, 0.3)'
                         }}
                       >
-                        <div className="px-8 py-4 flex items-center justify-between gap-4">
+                        <div className="px-6 py-3 md:px-8 md:py-4 flex items-center justify-between gap-4">
                           <span 
                             className="text-base tracking-wide transition-colors duration-500"
                             style={{
@@ -343,12 +343,12 @@ export function PremiumCardsSection() {
             
             {/* USP 1 - Industry First Curriculum */}
             <div className="group relative overflow-hidden border-r border-black/5 hover:border-black/20 transition-all duration-700">
-              <div className="p-16 relative">
+              <div className="py-8 px-6 md:p-16 relative">
                 {/* Massive Roman Numeral Watermark */}
                 <div 
                   className="absolute top-0 left-0 opacity-[0.02] group-hover:opacity-[0.04] transition-opacity duration-700 pointer-events-none"
                   style={{
-                    fontSize: '280px',
+                    fontSize: 'clamp(160px, 20vw, 280px)',
                     fontWeight: '300',
                     lineHeight: '1',
                     color: '#000',
@@ -369,7 +369,7 @@ export function PremiumCardsSection() {
 
                   {/* Main USP Text - Massive Typography */}
                   <h3 
-                    className="text-5xl lg:text-6xl leading-[0.95] tracking-tight font-semibold text-black group-hover:tracking-tighter transition-all duration-500"
+                    className="text-3xl md:text-5xl lg:text-6xl leading-[0.95] tracking-tight font-semibold text-black group-hover:tracking-tighter transition-all duration-500"
                     style={{
                       letterSpacing: '-0.02em'
                     }}
@@ -414,12 +414,12 @@ export function PremiumCardsSection() {
 
             {/* USP 2 - Accelerated Learning */}
             <div className="group relative overflow-hidden border-r border-black/5 hover:border-black/20 transition-all duration-700">
-              <div className="p-16 relative">
+              <div className="py-8 px-6 md:p-16 relative">
                 {/* Massive Roman Numeral Watermark */}
                 <div 
                   className="absolute top-0 left-0 opacity-[0.02] group-hover:opacity-[0.04] transition-opacity duration-700 pointer-events-none"
                   style={{
-                    fontSize: '280px',
+                    fontSize: 'clamp(160px, 20vw, 280px)',
                     fontWeight: '300',
                     lineHeight: '1',
                     color: '#000',
@@ -440,7 +440,7 @@ export function PremiumCardsSection() {
 
                   {/* Main USP Text - Massive Typography */}
                   <h3 
-                    className="text-5xl lg:text-6xl leading-[0.95] tracking-tight font-semibold text-black group-hover:tracking-tighter transition-all duration-500"
+                    className="text-3xl md:text-5xl lg:text-6xl leading-[0.95] tracking-tight font-semibold text-black group-hover:tracking-tighter transition-all duration-500"
                     style={{
                       letterSpacing: '-0.02em'
                     }}
@@ -485,12 +485,12 @@ export function PremiumCardsSection() {
 
             {/* USP 3 - Professional Certification */}
             <div className="group relative overflow-hidden">
-              <div className="p-16 relative">
+              <div className="py-8 px-6 md:p-16 relative">
                 {/* Massive Roman Numeral Watermark */}
                 <div 
                   className="absolute top-0 left-0 opacity-[0.02] group-hover:opacity-[0.04] transition-opacity duration-700 pointer-events-none"
                   style={{
-                    fontSize: '280px',
+                    fontSize: 'clamp(160px, 20vw, 280px)',
                     fontWeight: '300',
                     lineHeight: '1',
                     color: '#000',
@@ -511,7 +511,7 @@ export function PremiumCardsSection() {
 
                   {/* Main USP Text - Massive Typography */}
                   <h3 
-                    className="text-5xl lg:text-6xl leading-[0.95] tracking-tight font-semibold text-black group-hover:tracking-tighter transition-all duration-500"
+                    className="text-3xl md:text-5xl lg:text-6xl leading-[0.95] tracking-tight font-semibold text-black group-hover:tracking-tighter transition-all duration-500"
                     style={{
                       letterSpacing: '-0.02em'
                     }}

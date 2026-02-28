@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="relative bg-black text-white py-16 px-6 md:px-12 lg:px-24">
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-12 mb-16">
+        <div className="grid md:grid-cols-4 gap-8 md:gap-12 mb-16">
           {/* Brand */}
           <AnimatedSection delay={0.1}>
             <div className="md:col-span-2">
@@ -22,7 +22,7 @@ export function Footer() {
                 India Learns
               </div>
               <p 
-                className="max-w-md"
+                className="max-w-full md:max-w-md"
                 style={{
                   fontFamily: 'var(--font-sans)',
                   fontSize: '1rem',
@@ -136,7 +136,7 @@ export function Footer() {
             >
               © 2026 India Learns. All rights reserved.
             </p>
-            <div className="flex gap-8">
+            <div className="flex flex-col gap-4 md:flex-row md:gap-8">
               {['Privacy Policy', 'Terms of Service'].map((item) => (
                 <motion.button
                   key={item}

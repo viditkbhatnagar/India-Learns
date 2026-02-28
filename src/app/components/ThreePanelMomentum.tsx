@@ -1,6 +1,9 @@
 import { motion } from 'motion/react';
+import { useIsMobile } from '@/app/hooks/useIsMobile';
 
 export function ThreePanelMomentum() {
+  const isMobile = useIsMobile();
+
   const panels = [
     {
       number: '01',
@@ -67,9 +70,9 @@ export function ThreePanelMomentum() {
 
         {/* Three Angled Panels */}
         <div 
-          className="relative flex flex-col lg:flex-row items-center justify-center gap-0"
+          className="relative flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-0"
           style={{
-            perspective: '2000px',
+            perspective: isMobile ? 'none' : '2000px',
           }}
         >
           {panels.map((panel, index) => {
@@ -93,18 +96,19 @@ export function ThreePanelMomentum() {
                 }}
                 className="relative w-full lg:w-[380px]"
                 style={{
-                  transformStyle: 'preserve-3d',
-                  marginLeft: index > 0 ? '-40px' : '0',
+                  transformStyle: isMobile ? 'flat' : 'preserve-3d',
+                  marginLeft: !isMobile && index > 0 ? '-40px' : '0',
                   zIndex: isMiddle ? 20 : 10 - index,
                 }}
               >
                 {/* Panel Card */}
                 <div
-                  className="relative rounded-[28px] overflow-hidden"
+                  className="relative rounded-[20px] md:rounded-[28px] overflow-hidden"
                   style={{
-                    height: '520px',
-                    transform: 'rotateX(6deg)',
-                    transformStyle: 'preserve-3d',
+                    height: isMobile ? 'auto' : '520px',
+                    minHeight: isMobile ? '380px' : undefined,
+                    transform: isMobile ? 'none' : 'rotateX(6deg)',
+                    transformStyle: isMobile ? 'flat' : 'preserve-3d',
                     background: panel.gradient,
                     boxShadow: isMiddle
                       ? '0 40px 100px -20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.1)'
@@ -117,7 +121,7 @@ export function ThreePanelMomentum() {
                     className="absolute top-[-40px] right-[-20px] pointer-events-none select-none"
                     style={{
                       fontFamily: 'Playfair Display, serif',
-                      fontSize: '320px',
+                      fontSize: isMobile ? '160px' : '320px',
                       fontWeight: '900',
                       lineHeight: '1',
                       color: 'rgba(255, 255, 255, 0.08)',
@@ -136,7 +140,7 @@ export function ThreePanelMomentum() {
                   />
 
                   {/* Content */}
-                  <div className="relative h-full flex flex-col justify-between p-10 lg:p-12">
+                  <div className="relative h-full flex flex-col justify-between p-6 md:p-10 lg:p-12">
                     
                     {/* Top Section */}
                     <div>

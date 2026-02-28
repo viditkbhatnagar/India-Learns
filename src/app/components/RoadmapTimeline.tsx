@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, ArrowRight, TrendingUp } from 'lucide-react';
+import { useIsMobile } from '@/app/hooks/useIsMobile';
 
 interface Milestone {
   id: number;
@@ -74,10 +75,11 @@ const milestones: Milestone[] = [
 
 export function RoadmapTimeline() {
   const [expandedMilestone, setExpandedMilestone] = useState<number | null>(null);
+  const isMobile = useIsMobile();
 
   return (
     <section 
-      className="relative py-40 px-6 md:px-12 lg:px-20 overflow-hidden"
+      className="relative py-20 md:py-40 px-5 md:px-12 lg:px-20 overflow-hidden"
       style={{
         background: '#2563EB',
       }}
@@ -182,7 +184,7 @@ export function RoadmapTimeline() {
 
         {/* Large Dramatic Gradient Orbs */}
         <motion.div
-          className="absolute -top-20 -right-20 w-[700px] h-[700px] rounded-full opacity-[0.25] blur-3xl"
+          className="absolute -top-20 -right-20 w-[700px] h-[700px] rounded-full opacity-[0.25] blur-3xl hidden md:block"
           style={{
             background: 'radial-gradient(circle, rgba(147, 197, 253, 0.8) 0%, rgba(96, 165, 250, 0.6) 40%, transparent 70%)'
           }}
@@ -199,7 +201,7 @@ export function RoadmapTimeline() {
         />
         
         <motion.div
-          className="absolute -bottom-20 -left-20 w-[800px] h-[800px] rounded-full opacity-[0.2] blur-3xl"
+          className="absolute -bottom-20 -left-20 w-[800px] h-[800px] rounded-full opacity-[0.2] blur-3xl hidden md:block"
           style={{
             background: 'radial-gradient(circle, rgba(96, 165, 250, 0.7) 0%, rgba(59, 130, 246, 0.5) 40%, transparent 70%)'
           }}
@@ -216,7 +218,7 @@ export function RoadmapTimeline() {
         />
 
         <motion.div
-          className="absolute top-1/2 left-1/4 w-[600px] h-[600px] rounded-full opacity-[0.18] blur-3xl"
+          className="absolute top-1/2 left-1/4 w-[600px] h-[600px] rounded-full opacity-[0.18] blur-3xl hidden md:block"
           style={{
             background: 'radial-gradient(circle, rgba(191, 219, 254, 0.7) 0%, rgba(147, 197, 253, 0.5) 40%, transparent 70%)'
           }}
@@ -233,7 +235,7 @@ export function RoadmapTimeline() {
         />
 
         <motion.div
-          className="absolute top-1/3 right-1/4 w-[550px] h-[550px] rounded-full opacity-[0.15] blur-3xl"
+          className="absolute top-1/3 right-1/4 w-[550px] h-[550px] rounded-full opacity-[0.15] blur-3xl hidden md:block"
           style={{
             background: 'radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, rgba(37, 99, 235, 0.4) 40%, transparent 70%)'
           }}
@@ -323,7 +325,7 @@ export function RoadmapTimeline() {
         </svg>
 
         {/* Large Prominent Geometric Circle Patterns */}
-        <svg className="absolute top-20 right-16 opacity-25" width="500" height="500">
+        <svg className="absolute top-20 right-16 opacity-25 hidden md:block" width="500" height="500">
           <motion.circle
             cx="250"
             cy="250"
@@ -367,7 +369,7 @@ export function RoadmapTimeline() {
           <circle cx="250" cy="250" r="40" fill="rgba(147, 197, 253, 0.15)" />
         </svg>
 
-        <svg className="absolute bottom-24 left-24 opacity-25" width="450" height="450">
+        <svg className="absolute bottom-24 left-24 opacity-25 hidden md:block" width="450" height="450">
           <motion.circle
             cx="225"
             cy="225"
@@ -573,7 +575,7 @@ export function RoadmapTimeline() {
       <div className="relative max-w-6xl mx-auto">
         
         {/* Header */}
-        <div className="mb-32 text-center">
+        <div className="mb-16 md:mb-32 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -615,7 +617,7 @@ export function RoadmapTimeline() {
             viewport={{ once: true }}
             style={{
               fontFamily: 'Playfair Display, serif',
-              fontSize: 'clamp(2.75rem, 5vw, 4.5rem)',
+              fontSize: 'clamp(2rem, 5vw, 4.5rem)',
               lineHeight: '1.1',
               letterSpacing: '-0.04em',
               color: '#FFFFFF',
@@ -671,7 +673,7 @@ export function RoadmapTimeline() {
           </div>
 
           {/* Cards */}
-          <div className="space-y-32">
+          <div className="space-y-12 md:space-y-32">
             {milestones.map((milestone, index) => {
               const isExpanded = expandedMilestone === milestone.id;
               const isLast = index === milestones.length - 1;
@@ -760,7 +762,7 @@ export function RoadmapTimeline() {
                         />
 
                         {/* Content */}
-                        <div className="p-10 lg:p-12">
+                        <div className="p-4 md:p-8 lg:p-12">
                           <div className="flex items-start justify-between gap-6">
                             
                             {/* Left Content */}
@@ -937,10 +939,10 @@ export function RoadmapTimeline() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
           viewport={{ once: true }}
-          className="mt-32 flex flex-wrap gap-4 justify-center"
+          className="mt-16 md:mt-32 flex flex-wrap gap-4 justify-center"
         >
           <div
-            className="px-10 py-5 rounded-full"
+            className="px-6 py-3 md:px-10 md:py-5 rounded-full"
             style={{
               background: 'rgba(255, 255, 255, 0.15)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
@@ -960,7 +962,7 @@ export function RoadmapTimeline() {
             </span>
           </div>
           <div
-            className="px-10 py-5 rounded-full"
+            className="px-6 py-3 md:px-10 md:py-5 rounded-full"
             style={{
               background: 'rgba(255, 255, 255, 0.15)',
               border: '1px solid rgba(255, 255, 255, 0.25)',

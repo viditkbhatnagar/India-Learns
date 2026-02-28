@@ -56,10 +56,10 @@ export function ProofInOutcomes() {
         />
       </div>
 
-      <div className="relative max-w-[1600px] mx-auto px-8 lg:px-16">
+      <div className="relative max-w-[1600px] mx-auto px-5 md:px-8 lg:px-16">
         
         {/* Asymmetric Two-Column Layout */}
-        <div className="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 md:gap-16 lg:gap-24 items-start">
           
           {/* LEFT SIDE - Bold Typography Statement (5 columns) */}
           <motion.div
@@ -88,7 +88,7 @@ export function ProofInOutcomes() {
             <h2
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: 'clamp(3.5rem, 7vw, 7rem)',
+                fontSize: 'clamp(2.25rem, 7vw, 7rem)',
                 lineHeight: '0.95',
                 letterSpacing: '-0.03em',
                 fontWeight: '800',
@@ -159,7 +159,7 @@ export function ProofInOutcomes() {
                   />
 
                   {/* Card Content */}
-                  <div className="relative px-10 py-12 lg:px-12 lg:py-14">
+                  <div className="relative px-5 py-6 md:px-10 md:py-12 lg:px-12 lg:py-14">
                     {/* Headline */}
                     <h3
                       className="mb-3"
@@ -185,7 +185,7 @@ export function ProofInOutcomes() {
                         lineHeight: '1.6',
                         color: 'rgba(255, 255, 255, 0.92)',
                         fontWeight: '400',
-                        maxWidth: '420px',
+                        maxWidth: 'min(100%, 420px)',
                       }}
                     >
                       {card.supportingText}

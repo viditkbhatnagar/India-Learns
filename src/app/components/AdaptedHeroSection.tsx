@@ -1,6 +1,7 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef, useState, useEffect } from 'react';
+import { useIsMobile } from '@/app/hooks/useIsMobile';
 const heroImage = '/images/woman-suit-stands-front-building-with-large-window 2.png';
 
 const DESIGN_W = 2063;
@@ -13,11 +14,316 @@ const schools = [
   { name: 'Logistics', color: '#FFC896' }
 ];
 
+function MobileHeroSection() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative w-full bg-[#fefdfb] overflow-hidden"
+    >
+      {/* Background Gradients */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `
+            radial-gradient(60% 80% at 50% 50%, rgba(255, 132, 134, 0.12) 0%, transparent 60%),
+            radial-gradient(70% 100% at 50% 80%, rgba(214, 125, 195, 0.1) 0%, transparent 60%)
+          `,
+        }}
+      />
+
+      {/* Noise Texture */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' /%3E%3C/svg%3E")`,
+        }}
+      />
+
+      <div className="relative px-5 pt-6 pb-10">
+        {/* Mobile Navbar */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center justify-between mb-8"
+        >
+          <span
+            style={{
+              fontFamily: 'var(--font-sans)',
+              fontSize: '18px',
+              fontWeight: '300',
+              color: 'rgba(0, 0, 0, 0.85)',
+              letterSpacing: '-0.02em',
+            }}
+          >
+            INDIALEARNS
+          </span>
+          <button
+            style={{
+              background: '#FF6B6B',
+              color: '#FFFFFF',
+              border: 'none',
+              borderRadius: '10px',
+              padding: '10px 20px',
+              fontFamily: 'var(--font-sans)',
+              fontSize: '14px',
+              fontWeight: '600',
+              cursor: 'pointer',
+            }}
+          >
+            Apply Now
+          </button>
+        </motion.div>
+
+        {/* Micro Headline */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          className="mb-5"
+        >
+          <p
+            style={{
+              fontFamily: 'var(--font-sans)',
+              fontSize: 'clamp(1.25rem, 5vw, 1.75rem)',
+              fontWeight: '700',
+              color: 'rgba(0, 0, 0, 0.9)',
+              lineHeight: '1.3',
+              letterSpacing: '-0.5px',
+            }}
+          >
+            Most graduates struggle to land industry jobs. We fix that.
+          </p>
+        </motion.div>
+
+        {/* Glass Info Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="mb-6"
+          style={{
+            background: 'rgba(255, 255, 255, 0.75)',
+            backdropFilter: 'blur(20px)',
+            border: '1px solid #FF7D7D',
+            borderRadius: '20px',
+            padding: '20px 24px',
+            boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+            filter: 'drop-shadow(0px 8px 24px rgba(255, 107, 107, 0.08))',
+          }}
+        >
+          <p
+            style={{
+              fontFamily: 'var(--font-sans)',
+              fontSize: '15px',
+              fontWeight: '400',
+              color: 'rgba(0, 0, 0, 0.7)',
+              lineHeight: '1.7',
+              margin: 0,
+            }}
+          >
+            At <strong style={{ fontWeight: '700', color: 'rgba(0, 0, 0, 0.85)' }}>India Learns</strong>, we teach you the exact skills that Airlines, Fashion Brands, Logistics Hubs, and Hotels are hiring for <span style={{ fontWeight: '600', color: '#FF6B6B' }}>right now</span>.
+          </p>
+        </motion.div>
+
+        {/* CTA Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="mb-8"
+        >
+          <motion.button
+            whileTap={{ scale: 0.97 }}
+            className="w-full"
+            style={{
+              background: 'linear-gradient(135deg, #FF6B6B 0%, #FF8585 100%)',
+              color: '#FFFFFF',
+              border: 'none',
+              borderRadius: '16px',
+              padding: '18px 32px',
+              fontFamily: 'var(--font-sans)',
+              fontSize: '16px',
+              fontWeight: '700',
+              cursor: 'pointer',
+              boxShadow: '0 12px 36px rgba(255, 107, 107, 0.35)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '10px',
+              height: '56px',
+            }}
+          >
+            <span>Explore Schools</span>
+            <ArrowRight className="w-5 h-5" />
+          </motion.button>
+        </motion.div>
+
+        {/* Hero Image */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.4 }}
+          className="relative mb-8 rounded-3xl overflow-hidden"
+          style={{ aspectRatio: '3/4' }}
+        >
+          <img
+            src={heroImage}
+            alt="Professional woman"
+            className="w-full h-full object-cover"
+          />
+        </motion.div>
+
+        {/* "Start your Career" Headline */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.6 }}
+          className="mb-2"
+        >
+          <p
+            style={{
+              fontFamily: 'var(--font-sans)',
+              fontSize: 'clamp(2.5rem, 10vw, 4rem)',
+              fontWeight: '300',
+              lineHeight: '1',
+              letterSpacing: '-2px',
+              margin: 0,
+              color: '#2A2A2A',
+            }}
+          >
+            Start your Career
+          </p>
+        </motion.div>
+
+        {/* "IN 270 DAYS" */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.8, type: "spring", bounce: 0.3 }}
+          className="mb-6"
+        >
+          <p
+            style={{
+              fontFamily: 'var(--font-sans)',
+              fontSize: 'clamp(3.5rem, 14vw, 6rem)',
+              fontWeight: '800',
+              lineHeight: '1',
+              letterSpacing: '-4px',
+              margin: 0,
+              background: 'linear-gradient(0deg, #FF7777, #FF7777)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+          >
+            IN 270 DAYS
+          </p>
+        </motion.div>
+
+        {/* Badge + Schools */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1 }}
+          className="flex flex-col gap-4"
+        >
+          {/* Direct-to-Industry Badge */}
+          <div className="flex items-center gap-3">
+            <div
+              style={{
+                background: 'rgba(255, 255, 255, 0.75)',
+                border: '1px solid rgba(255, 255, 255, 0.6)',
+                borderRadius: '100px',
+                padding: '0 16px',
+                height: '36px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                boxShadow: '0 4px 12px rgba(255, 107, 107, 0.1)',
+              }}
+            >
+              <Sparkles className="w-3.5 h-3.5" style={{ color: '#FF6B6B' }} />
+              <span
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: '12px',
+                  fontWeight: '700',
+                  color: 'rgba(0, 0, 0, 0.75)',
+                }}
+              >
+                Direct-to-Industry Education
+              </span>
+            </div>
+            <span
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: '12px',
+                fontWeight: '600',
+                color: 'rgba(0, 0, 0, 0.3)',
+              }}
+            >
+              Est. 2025
+            </span>
+          </div>
+
+          {/* Schools pills */}
+          <div className="flex gap-2 flex-wrap">
+            {schools.map((school, index) => (
+              <motion.div
+                key={school.name}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 1.1 + index * 0.08 }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '8px 14px',
+                  borderRadius: '12px',
+                  background: 'rgba(255, 255, 255, 0.8)',
+                  border: '1px solid rgba(0, 0, 0, 0.06)',
+                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
+                }}
+              >
+                <div
+                  style={{
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    background: school.color,
+                    boxShadow: `0 0 8px ${school.color}88`,
+                    flexShrink: 0,
+                  }}
+                />
+                <span
+                  style={{
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '13px',
+                    fontWeight: '600',
+                    color: 'rgba(0, 0, 0, 0.8)',
+                  }}
+                >
+                  {school.name}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 export function AdaptedHeroSection() {
+  const isMobile = useIsMobile();
   const sectionRef = useRef<HTMLDivElement>(null);
   const [scaleFactor, setScaleFactor] = useState(1);
 
   useEffect(() => {
+    if (isMobile) return;
     const el = sectionRef.current;
     if (!el) return;
     const observer = new ResizeObserver((entries) => {
@@ -26,7 +332,7 @@ export function AdaptedHeroSection() {
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -39,6 +345,10 @@ export function AdaptedHeroSection() {
   const imageOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0.3]);
   const navY = useTransform(scrollYProgress, [0, 0.3], [0, -20]);
   const navOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0.8]);
+
+  if (isMobile) {
+    return <MobileHeroSection />;
+  }
 
   return (
     <section
