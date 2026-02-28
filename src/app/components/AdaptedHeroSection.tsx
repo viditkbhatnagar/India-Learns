@@ -49,17 +49,11 @@ function MobileHeroSection() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="flex items-center justify-between mb-8"
         >
-          <span
-            style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: '18px',
-              fontWeight: '300',
-              color: 'rgba(0, 0, 0, 0.85)',
-              letterSpacing: '-0.02em',
-            }}
-          >
-            INDIALEARNS
-          </span>
+          <img
+            src="/images/indialearnslogo.jpeg"
+            alt="India Learns"
+            style={{ height: '48px', width: 'auto', objectFit: 'contain', borderRadius: '6px' }}
+          />
           <button
             style={{
               background: '#FF6B6B',
@@ -356,6 +350,65 @@ export function AdaptedHeroSection() {
       className="relative w-full bg-[#fefdfb] overflow-hidden"
       style={{ aspectRatio: `${DESIGN_W}/${DESIGN_H}` }}
     >
+      {/* Top Bar — logo + navbar outside scaled container so they render at real size and stay aligned */}
+      <motion.div
+        initial={{ opacity: 0, y: -30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute z-50 flex items-center justify-between"
+        style={{
+          left: 'clamp(24px, 3vw, 48px)',
+          right: 'clamp(24px, 3vw, 48px)',
+          top: 'clamp(16px, 2vw, 32px)',
+          y: navY,
+          opacity: navOpacity,
+        }}
+      >
+        <img
+          src="/images/indialearnslogo.jpeg"
+          alt="India Learns"
+          style={{ height: 'clamp(80px, 8vw, 160px)', width: 'auto', objectFit: 'contain', borderRadius: '10px' }}
+        />
+        <div
+          style={{
+            background: '#E8E2E2',
+            backdropFilter: 'blur(35px)',
+            WebkitBackdropFilter: 'blur(35px)',
+            borderRadius: '16px',
+            padding: '8px 8px 8px 24px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '24px',
+          }}
+        >
+          <span style={{
+            fontFamily: 'var(--font-sans)',
+            fontSize: 'clamp(14px, 1.2vw, 16px)',
+            fontWeight: '500',
+            color: '#FFFFFF',
+            cursor: 'pointer',
+            lineHeight: '145%',
+            letterSpacing: '-0.005em',
+          }}>
+            Contact
+          </span>
+          <button style={{
+            background: '#FFFFFF',
+            color: '#000000',
+            border: 'none',
+            borderRadius: '12px',
+            padding: '10px 24px',
+            fontFamily: 'var(--font-sans)',
+            fontSize: 'clamp(14px, 1.2vw, 16px)',
+            fontWeight: '600',
+            cursor: 'pointer',
+            lineHeight: '145%',
+          }}>
+            Apply Now
+          </button>
+        </div>
+      </motion.div>
+
       {/* Scaled inner container — all children use exact Figma pixel values */}
       <div
         style={{
@@ -366,78 +419,6 @@ export function AdaptedHeroSection() {
           position: 'relative',
         }}
       >
-
-        {/* NAVBAR */}
-        <motion.div
-          initial={{ opacity: 0, y: -60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute z-50"
-          style={{
-            left: '476px',
-            top: '50px',
-            width: '640px',
-            height: '55px',
-            y: navY,
-            opacity: navOpacity,
-          }}
-        >
-          <div
-            style={{
-              width: '100%',
-              height: '100%',
-              background: '#E8E2E2',
-              backdropFilter: 'blur(35px)',
-              WebkitBackdropFilter: 'blur(35px)',
-              borderRadius: '16px',
-              padding: '8px 8px 8px 16px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '120px',
-            }}
-          >
-            <span style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: '20px',
-              fontWeight: '300',
-              color: '#FFFFFF',
-              letterSpacing: '-0.02em',
-              whiteSpace: 'nowrap',
-            }}>
-              INDIALEARNS
-            </span>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-              <span style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '16px',
-                fontWeight: '500',
-                color: '#FFFFFF',
-                cursor: 'pointer',
-                lineHeight: '145%',
-                letterSpacing: '-0.005em',
-              }}>
-                Contact
-              </span>
-              <button style={{
-                background: '#FFFFFF',
-                color: '#000000',
-                border: 'none',
-                borderRadius: '8px',
-                padding: '8px 12px',
-                fontFamily: 'var(--font-sans)',
-                fontSize: '16px',
-                fontWeight: '500',
-                cursor: 'pointer',
-                lineHeight: '145%',
-                letterSpacing: '-0.005em',
-              }}>
-                Apply Now
-              </button>
-            </div>
-          </div>
-        </motion.div>
 
         {/* Background Gradients */}
         <div

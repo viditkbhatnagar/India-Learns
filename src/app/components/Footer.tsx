@@ -9,17 +9,12 @@ export function Footer() {
           {/* Brand */}
           <AnimatedSection delay={0.1}>
             <div className="md:col-span-2">
-              <div 
-                className="mb-4"
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '2rem',
-                  fontWeight: '600',
-                  color: 'var(--charcoal)',
-                  letterSpacing: '0.02em'
-                }}
-              >
-                India Learns
+              <div className="mb-4">
+                <img
+                  src="/images/indialearnslogo.jpeg"
+                  alt="India Learns"
+                  style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
+                />
               </div>
               <p 
                 className="max-w-full md:max-w-md"
